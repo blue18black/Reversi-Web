@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../public", import.meta.url));
+const root = fileURLToPath(new URL("../docs", import.meta.url));
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".wasm": "application/wasm", ".css": "text/css", ".bin": "application/octet-stream" };
 const port = +(process.argv[2] || 8080);
 createServer(async (req, res) => {

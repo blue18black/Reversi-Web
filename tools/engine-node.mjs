@@ -1,13 +1,13 @@
 // Node から Web 版エンジンを使うための共通処理（検証用）。
 import { readFileSync } from "node:fs";
-import { createEngine } from "../public/engine.js";
+import { createEngine } from "../docs/engine.js";
 
 const buf = f => { const t = readFileSync(new URL(f, import.meta.url)); return t.buffer.slice(t.byteOffset, t.byteOffset + t.byteLength); };
 export const u64 = v => BigInt.asUintN(64, v);
 export const popcount = v => { let n = 0; for (v = u64(v); v; v &= v - 1n) n++; return n; };
 
 export async function load() {
-  const x = await createEngine(buf("../public/engine.wasm"), buf("../public/model.bin"));
+  const x = await createEngine(buf("../docs/engine.wasm"), buf("../docs/model.bin"));
   x.seed((Math.random() * 2 ** 32) >>> 0);
   return x;
 }

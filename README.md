@@ -24,12 +24,12 @@ npm start
 
 | 場所 | 内容 |
 | --- | --- |
-| `public/` | 公開するファイル一式（このフォルダを置くだけで動く） |
-| `public/app.js` | 画面と対局の進行 |
-| `public/brain.js` | 探索をする Worker |
-| `public/eval-worker.js` | ニューラルネットワークを計算する Worker（複数） |
-| `public/engine.wasm` | `assembly/` をビルドしたもの |
-| `public/model.bin` | 学習済みの重み |
+| `docs/` | 公開するファイル一式（このフォルダを置くだけで動く） |
+| `docs/app.js` | 画面と対局の進行 |
+| `docs/brain.js` | 探索をする Worker |
+| `docs/eval-worker.js` | ニューラルネットワークを計算する Worker（複数） |
+| `docs/engine.wasm` | `assembly/` をビルドしたもの |
+| `docs/model.bin` | 学習済みの重み |
 | `assembly/` | 盤面・推論・探索・終盤読み切り（AssemblyScript） |
 | `test/` | テスト |
 | `tools/` | 開発用の道具 |
@@ -51,8 +51,6 @@ npm test
 
 ## 公開
 
-GitHub Pages が `gh-pages` ブランチ（`public/` の中身）を配信します。コミットしてから実行します。
+https://blue18black.github.io/Reversi-Web/
 
-```
-npm run deploy
-```
+GitHub Pages が `main` ブランチの `docs/` を配信します。`main` にプッシュすると反映されます。

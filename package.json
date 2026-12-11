@@ -5,9 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node tools/serve.mjs",
-    "deploy": "git subtree push --prefix public origin gh-pages",
     "test": "node --test \"test/*.test.js\"",
-    "build": "asc assembly/index.ts -o public/engine.wasm -O3 --converge --noAssert --runtime stub --enable simd --initialMemory 64"
+    "build": "asc assembly/index.ts -o docs/engine.wasm -O3 --converge --noAssert --runtime stub --enable simd --initialMemory 64"
   },
   "devDependencies": {
     "assemblyscript": "^0.28.21"
