@@ -48,3 +48,11 @@ npm test
 PYTHONIOENCODING=utf-8 ../Othello/.venv/Scripts/python tools/export.py ../Othello/checkpoints/az6x64/best.pt
 npm test
 ```
+
+## 公開
+
+GitHub Pages が `gh-pages` ブランチ（`public/` の中身）を配信します。コミットしてから実行します。
+
+```
+npm run deploy
+```
