@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { createEngine } from "../docs/engine.js";
+import { createEngine } from "../engine.js";
 const b = f => { const t = readFileSync(new URL(f, import.meta.url)); return t.buffer.slice(t.byteOffset, t.byteOffset + t.byteLength); };
-const x = await createEngine(b("../docs/engine.wasm"), b("../docs/model.bin"));
+const x = await createEngine(b("../engine.wasm"), b("../model.bin"));
 const P = (1n << 28n) | (1n << 35n), O = (1n << 27n) | (1n << 36n);
 for (let r = 0; r < 3; r++) {
   let t = performance.now(); for (let i = 0; i < 300; i++) x.evaluate(P, O, i & 7);

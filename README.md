@@ -24,12 +24,12 @@ npm start
 
 | 場所 | 内容 |
 | --- | --- |
-| `docs/` | 公開するファイル一式（このフォルダを置くだけで動く） |
-| `docs/app.js` | 画面と対局の進行 |
-| `docs/brain.js` | 探索をする Worker |
-| `docs/eval-worker.js` | ニューラルネットワークを計算する Worker（複数） |
-| `docs/engine.wasm` | `assembly/` をビルドしたもの |
-| `docs/model.bin` | 学習済みの重み |
+| `index.html` | 画面の見た目 |
+| `app.js` | 画面と対局の進行 |
+| `brain.js` | 探索をする Worker |
+| `eval-worker.js` | ニューラルネットワークを計算する Worker（複数） |
+| `engine.wasm` | `assembly/` をビルドしたもの |
+| `model.bin` | 学習済みの重み |
 | `assembly/` | 盤面・推論・探索・終盤読み切り（AssemblyScript） |
 | `test/` | テスト |
 | `tools/` | 開発用の道具 |
@@ -53,4 +53,4 @@ npm test
 
 https://blue18black.github.io/Reversi-Web/
 
-GitHub Pages が `main` ブランチの `docs/` を配信します。`main` にプッシュすると反映されます。
+GitHub Pages が `main` ブランチの一番上（root）を配信します。`main` にプッシュすると反映されます。

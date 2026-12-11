@@ -2,7 +2,7 @@
 
   ..\\Othello\\.venv\\Scripts\\python tools\\export.py ..\\Othello\\checkpoints\\az6x64\\best.pt
 
-docs/model.bin と、移植の検証用データ test/reference.json を書き出す。
+model.bin と、移植の検証用データ test/reference.json を書き出す。
 """
 import json
 import os
@@ -49,8 +49,7 @@ def main():
             out += [fc.weight.numpy(), fc.bias.numpy()]
     head = np.array([0x3157544F, 1, m.arch["blocks"], m.arch["channels"]], dtype="<u4")
     data = head.tobytes() + b"".join(np.ascontiguousarray(a, dtype="<f4").tobytes() for a in out)
-    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
-    with open(os.path.join(ROOT, "docs", "model.bin"), "wb") as f:
+    with open(os.path.join(ROOT, "model.bin"), "wb") as f:
         f.write(data)
 
     # 検証用: ランダムな局面での推論結果（8 通りの対称変換を順に）と、終盤局面の完全読みの結果
@@ -78,7 +77,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "test"), exist_ok=True)
     with open(os.path.join(ROOT, "test", "reference.json"), "w") as f:
         json.dump({"evals": evals, "solves": solves, "classic": classic}, f)
-    print(f"{path} -> docs/model.bin ({len(data):,} バイト, {m.arch})")
+    print(f"{path} -> model.bin ({len(data):,} バイト, {m.arch})")
 
 
 if __name__ == "__main__":

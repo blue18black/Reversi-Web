@@ -2,11 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createEngine } from "../docs/engine.js";
+import { createEngine } from "../engine.js";
 
 const read = f => readFileSync(new URL(f, import.meta.url));
 const buf = f => { const b = read(f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
-const x = await createEngine(buf("../docs/engine.wasm"), buf("../docs/model.bin"));
+const x = await createEngine(buf("../engine.wasm"), buf("../model.bin"));
 const ref = JSON.parse(read("./reference.json"));
 const INIT = [(1n << 28n) | (1n << 35n), (1n << 27n) | (1n << 36n)];
 

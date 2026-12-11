@@ -2,10 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createEngine } from "../docs/engine.js";
-import { legalMoves, PASS, replay } from "../docs/rules.js";
+import { createEngine } from "../engine.js";
+import { legalMoves, PASS, replay } from "../rules.js";
 
-const x = await createEngine(readFileSync(new URL("../docs/engine.wasm", import.meta.url)));
+const x = await createEngine(readFileSync(new URL("../engine.wasm", import.meta.url)));
 const bits = m => { const a = []; for (let s = 0; s < 64; s++) if (m >> BigInt(s) & 1n) a.push(s); return a; };
 
 test("ランダムな 60 局で、合法手・パス・終局・石差が wasm と一致", () => {
